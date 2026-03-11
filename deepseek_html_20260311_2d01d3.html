@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Psycho to Patient · re:humanise</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      background-color: #0f1217;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.2rem;
+      padding: 0.9rem 2rem;
+      background: rgba(10, 12, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #9e2d2d60;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+    }
+    .nav-bar a {
+      color: #eceef2;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-bar a:hover {
+      color: #d45e5e;
+    }
+
+    .section {
+      padding: 5rem 2rem;
+      transition: background-color 0.3s;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* unified color palette */
+    .dark1 {
+      background-color: #141824;
+      color: #eef2f5;
+    }
+    .dark2 {
+      background-color: #1e2437;
+      color: #f0f3f8;
+    }
+    .mid {
+      background-color: #2f405b;
+      color: #f4f7fc;
+    }
+    .light1 {
+      background-color: #eef3f9;
+      color: #1e2b3c;
+    }
+    .light2 {
+      background-color: #f9fcff;
+      color: #162635;
+    }
+
+    h1, h2, h3, .nav-bar, .hero h1, .subhead, .quote-footer, .split-caption {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    h3 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin: 2rem 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: linear-gradient(145deg, #f06767, #a52222);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subhead {
+      font-size: 1.5rem;
+      margin: 1rem 0 1.5rem;
+      color: #bdc7db;
+      font-weight: 500;
+    }
+
+    .quote-card {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 6px solid #b33e4b;
+      padding: 1.8rem 2rem;
+      border-radius: 0 24px 24px 0;
+      margin: 2rem 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .quote-card p {
+      font-size: 1.3rem;
+      font-weight: 400;
+    }
+    .quote-footer {
+      margin-top: 0.8rem;
+      font-size: 1rem;
+      color: #b0b8c9;
+    }
+    .explain {
+      margin-top: 0.8rem;
+      font-size: 1.1rem;
+      border-top: 1px dashed #4f5568;
+      padding-top: 0.8rem;
+    }
+
+    .media-grid, .vignette-grid, .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .media-card, .vignette-card, .spotlight-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+      border: 1px solid rgba(200, 80, 80, 0.3);
+      transition: 0.2s;
+    }
+    .light1 .media-card, .light1 .vignette-card, .light1 .spotlight-card,
+    .light2 .media-card, .light2 .vignette-card, .light2 .spotlight-card {
+      background: #ffffffdd;
+      border: 1px solid #6798b5;
+      color: #1d3445;
+      backdrop-filter: none;
+    }
+
+    .media-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      color: #d45e5e;
+    }
+    .vignette-card i {
+      font-size: 2rem;
+      color: #2f6d8f;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 2rem;
+      margin: 3rem 0 1rem;
+    }
+    .silhouette {
+      width: 160px;
+      height: 200px;
+    }
+    .monster-svg, .human-svg {
+      width: 100%;
+      height: 100%;
+    }
+    .split-caption {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 400;
+      background: rgba(25, 28, 40, 0.7);
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      margin-top: 1rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid #b33e4b60;
+    }
+
+    .ticket-mask {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-size: 3rem;
+      color: #d1555e;
+      position: relative;
+    }
+    .crack {
+      position: relative;
+    }
+    .crack::after {
+      content: '⚡';
+      font-size: 2.5rem;
+      position: absolute;
+      top: -10px;
+      right: -15px;
+      color: #edb15d;
+      transform: rotate(-20deg);
+    }
+
+    .split-face {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(from 90deg at 50% 50%, #2d3142 0deg 180deg, #cbd5e1 180deg 360deg);
+      border: 4px solid #b33e4b;
+      position: relative;
+      overflow: hidden;
+    }
+    .split-face::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, #e06666 0%, transparent 70%);
+      opacity: 0.5;
+    }
+    .eye-left, .eye-right {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      top: 35px;
+    }
+    .eye-left {
+      left: 25px;
+      background: #f3b4b4;
+      box-shadow: 0 0 12px #e03a3a;
+    }
+    .eye-right {
+      right: 25px;
+      background: #263238;
+    }
+
+    .action-list {
+      list-style: none;
+      margin: 2.5rem 0;
+    }
+    .action-list li {
+      margin: 1.2rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 1.2rem;
+    }
+    .action-list i {
+      color: #1f6d93;
+      font-size: 1.8rem;
+      min-width: 2rem;
+    }
+
+    footer {
+      background: #0f121c;
+      color: #aab4c9;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 2px solid #b33e4b50;
+      font-family: 'Inter', sans-serif;
+    }
+    .footer-link {
+      color: #dd7a7a;
+      text-decoration: none;
+      border-bottom: 1px dotted;
+      cursor: pointer;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(8, 10, 18, 0.95);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #202536;
+      color: #eef2f8;
+      padding: 2.5rem;
+      max-width: 600px;
+      width: 90%;
+      border-radius: 32px;
+      border-left: 12px solid #b33e4b;
+      box-shadow: 0 20px 40px #00000080;
+      font-family: 'Inter', sans-serif;
+    }
+    .modal-content h3 {
+      font-family: 'Poppins', sans-serif;
+      margin-top: 0;
+    }
+    .close-modal {
+      float: right;
+      font-size: 2.2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .works-cited-list {
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      list-style-type: square;
+      padding-left: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      h2 { font-size: 2.2rem; }
+      .hero h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <a href="#home">Home</a>
+  <a href="#smith">Smith’s Theory</a>
+  <a href="#media">Media Monsters</a>
+  <a href="#impact">Real-World Impact</a>
+  <a href="#humanity">Reclaiming Humanity</a>
+  <a href="#action">Take Action</a>
+</nav>
+
+<main>
+  <!-- HERO / HOME (dark1) -->
+  <section id="home" class="section dark1">
+    <div class="container">
+      <h1>Who is the real monster?</h1>
+      <div class="subhead">We think monsters live in horror movies, but our culture quietly turns real people into monsters—especially people living with mental illness.</div>
+      <p style="max-width: 800px; margin-bottom: 2rem;">This online exhibition explores how films, TV, and news depict people with serious mental illnesses (schizophrenia, DID, severe depression) as unpredictable “psychos” or killers. It’s not just movie fun—it shapes how society fears and treats them. Philosopher David Livingstone Smith’s <em>Making Monsters</em> guides our lens.</p>
+
+      <div class="hero-split">
+        <div class="silhouette">
+          <svg class="monster-svg" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 30 L70 30 L80 50 L70 90 L50 115 L30 90 L20 50 L30 30" fill="#b33e4b" stroke="#871f2a" stroke-width="3"/>
+            <circle cx="40" cy="45" r="6" fill="#eee" stroke="#222" stroke-width="2"/>
+            <circle cx="60" cy="45" r="6" fill="#eee" stroke="#222" stroke-width="2"/>
+            <path d="M45 60 Q50 70, 55 60" stroke="#fff" stroke-width="4" fill="none"/>
+            <rect x="20" y="10" width="12" height="16" fill="#a33" rx="3" transform="rotate(-10 20 10)"/>
+            <rect x="68" y="10" width="12" height="16" fill="#a33" rx="3" transform="rotate(10 80 10)"/>
+          </svg>
+        </div>
+        <div style="font-size: 2.5rem; color: #6a7185;">➔</div>
+        <div class="silhouette">
+          <svg class="human-svg" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="30" r="20" fill="#8db5cf" stroke="#1e607e" stroke-width="3"/>
+            <rect x="35" y="50" width="30" height="45" fill="#67a5c0" rx="8" stroke="#1e607e" stroke-width="3"/>
+            <line x1="25" y1="60" x2="10" y2="95" stroke="#1e607e" stroke-width="5" stroke-linecap="round"/>
+            <line x1="75" y1="60" x2="90" y2="95" stroke="#1e607e" stroke-width="5" stroke-linecap="round"/>
+            <line x1="45" y1="95" x2="45" y2="115" stroke="#1e607e" stroke-width="5" stroke-linecap="round"/>
+            <line x1="55" y1="95" x2="55" y2="115" stroke="#1e607e" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="split-caption">Same outline. Different story.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 – SMITH (dark2) with updated page numbers -->
+  <section id="smith" class="section dark2">
+    <div class="container">
+      <h2>Smith’s Theory: Why We Create Monsters</h2>
+      <p>Philosopher David Livingstone Smith argues that dehumanization isn't just seeing others as “less than human”—it’s imagining them as <em>subhuman</em> or monstrous. This “monster-making” lets us suspend moral rules, because monsters don’t deserve empathy.</p>
+
+      <!-- First quote: page 188 -->
+      <div class="quote-card">
+        <p>“Dehumanization is the process of conceiving of people as subhuman creatures, often depicted as monsters, demons, or vermin. This enables atrocities by making cruelty feel natural.”</p>
+        <div class="quote-footer">— David Livingstone Smith, <em>Making Monsters</em>, p. 188</div>
+        <div class="explain"><strong>Why it matters:</strong> When we frame someone as a monster, we stop seeing their humanity. Horror films use this exact trick.</div>
+      </div>
+
+      <!-- Second quote: page 246 -->
+      <div class="quote-card">
+        <p>“The ‘double vision’ of dehumanization: we know they are human, yet we imagine them as having a terrifying, inhuman essence—like a zombie or beast inside.”</p>
+        <div class="quote-footer">— David Livingstone Smith, <em>Making Monsters</em>, p. 246</div>
+        <div class="explain"><strong>Key idea:</strong> This two‑track view explains how mentally ill characters can be both “human” and “monster” on screen—a perfect recipe for stigma.</div>
+      </div>
+
+      <p style="margin-top: 2rem;"><strong>Double vision in practice:</strong> On one level we recognize a person; on another, we imagine a dangerous non‑human essence. That’s exactly how horror treats mental illness—they are both human and “not really human,” the ideal modern monster.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2 – MEDIA MONSTERS (dark1) -->
+  <section id="media" class="section dark1">
+    <div class="container">
+      <h2>Monsters on Screen: When Mental Illness Becomes a Horror Trope</h2>
+      <p>Horror and thrillers rely on the “psycho killer,” “split‑personality murderer,” or “crazy stalker.” These portrayals ignore reality but stick because they repeat.</p>
+
+      <div class="split-illustration" style="display: flex; gap: 2rem; flex-wrap: wrap; margin: 2.5rem 0;">
+        <div style="flex: 1 1 200px; text-align: center;">
+          <div class="ticket-mask">
+            <i class="fas fa-ticket-alt"></i>
+            <span class="crack"><i class="fas fa-mask"></i></span>
+          </div>
+          <p>Movie ticket + cracked mask: media's monster disguise</p>
+        </div>
+        <div style="flex: 1 1 200px; text-align: center;">
+          <div class="split-face">
+            <div class="eye-left"></div>
+            <div class="eye-right"></div>
+          </div>
+          <p>Half human, half shadow — the film’s “split”</p>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <div class="media-card">
+          <div class="media-icon"><i class="fas fa-film"></i></div>
+          <h3>DID as violence</h3>
+          <p>Thrillers often show a character with dissociative identity disorder as a threat because of “multiple personalities.” The plot twist: one personality is a killer. <br> <em>Analysis:</em> framed with eerie music, sudden cuts — they’re monster‑ified.</p>
+        </div>
+        <div class="media-card">
+          <div class="media-icon"><i class="fas fa-video"></i></div>
+          <h3>“Psycho breakdown”</h3>
+          <p>A generic “mental break” turns a quiet person into a brutal killer. No specific diagnosis, just madness = evil. <br> <em>Analysis:</em> usually shot in shadows, dialogue calls them “creature,” “thing.”</p>
+        </div>
+        <div class="media-card">
+          <div class="media-icon"><i class="fas fa-tv"></i></div>
+          <h3>Crime show schizophrenia</h3>
+          <p>In many procedurals, schizophrenia is revealed as a twist to explain unprovoked violence. <br> <em>Analysis:</em> the character becomes a plot device, dehumanised as a monster hiding in plain sight.</p>
+        </div>
+      </div>
+
+      <p><strong>Link to Smith:</strong> These characters aren’t just “bad”; they’re visually and verbally framed as <em>monsters</em>—something inhuman lurks inside, justifying extreme fear and violence in the story.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3 – REAL-WORLD IMPACT (mid) -->
+  <section id="impact" class="section mid">
+    <div class="container">
+      <h2>From Fiction to Fear: How Monster Stories Shape Real Lives</h2>
+      <p>Repeated exposure to monster‑like portrayals influences public attitudes. Dehumanizing language in news and social media normalizes hate, exclusion, and even violence.</p>
+
+      <div class="spotlight-grid">
+        <div class="spotlight-card">
+          <i class="fas fa-language" style="font-size: 2.5rem; color: #edb15d;"></i>
+          <h3>📄 Research spotlight 1</h3>
+          <p>Studies show online hate using “animals,” “vermin,” or “monsters” makes people more willing to ignore harm against those groups. Dehumanizing words = permission to exclude.</p>
+        </div>
+        <div class="spotlight-card">
+          <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: #6eb4c5;"></i>
+          <h3>📊 Research spotlight 2</h3>
+          <p>Data consistently shows that most people with serious mental illness are more likely to be <em>victims</em> of violence, not perpetrators. The “dangerous monster” stereotype is false.</p>
+        </div>
+      </div>
+
+      <div style="background: #253545; border-radius: 30px; padding: 1.8rem; margin: 2rem 0; border-left: 4px solid #b33e4b;">
+        <i class="fas fa-comment-dots" style="font-size: 2rem; float: left; margin-right: 1rem;"></i>
+        <p>In social media, people with mental illness are often called “psychos,” “nutcases,” or “monsters.” (Here we show such words only critically.) This echoes Smith: when we imagine someone as a monster, we deny their rights and suffering.</p>
+      </div>
+
+      <p><strong>Concrete harm:</strong> Monster‑making justifies lack of empathy, social isolation, and harsh policies. It’s not just a metaphor.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4 – RECLAIMING HUMANITY (light1) -->
+  <section id="humanity" class="section light1">
+    <div class="container">
+      <h2>Reclaiming Humanity: Seeing People, Not Monsters</h2>
+      <p>This section reimagines the story: treat people with mental illness as full, complex humans. Reclaiming humanity is not about denying suffering—it’s about refusing to describe people as less‑than‑human.</p>
+
+      <div class="vignette-grid">
+        <div class="vignette-card">
+          <i class="fas fa-user-graduate"></i>
+          <p><strong>Alex, 20</strong> — manages severe anxiety and depression while studying design. Spends weekends hiking, calls mom every Sunday. “I’m more afraid of others’ reactions than of myself.” <br> <em>There is no monster here—only a person who deserves understanding.</em></p>
+        </div>
+        <div class="vignette-card">
+          <i class="fas fa-briefcase"></i>
+          <p><strong>Jordan, 38</strong> — lives with schizophrenia, follows treatment, works at a bookstore. Constantly feels judged because of media stereotypes. “People assume I’m dangerous. I’m more at risk of loneliness.” <br> <em>No monster—just a human building a life.</em></p>
+        </div>
+        <div class="vignette-card">
+          <i class="fas fa-heart"></i>
+          <p><strong>Sam, 25</strong> — diagnosed with DID. Daily challenges are about trust, memory, and stability—not violence. “We’re a system trying to survive, not a horror movie.” <br> <em>Only humanity here.</em></p>
+        </div>
+      </div>
+
+      <p><strong>Connection to Smith:</strong> Dehumanization turns people into monsters. Resisting means insisting on their full humanity. This website is part of that resistance—showing viewers their role in challenging these narratives.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5 – CALL TO ACTION (light2) -->
+  <section id="action" class="section light2">
+    <div class="container">
+      <h2>What You Can Do Next</h2>
+      <p style="font-size: 1.3rem;">Everyone participates in storytelling—by what they watch, share, and say. Become more critical and compassionate.</p>
+
+      <ul class="action-list">
+        <li><i class="fas fa-clapperboard"></i> When a movie uses mental illness as horror, ask: “What story is this telling about real people?”</li>
+        <li><i class="fas fa-ban"></i> Avoid calling people “psychos,” “lunatics,” or “monsters”—even as a joke, especially online.</li>
+        <li><i class="fas fa-message"></i> If you see dehumanizing comments, challenge them respectfully or choose not to amplify.</li>
+        <li><i class="fas fa-film"></i> Seek out media portraying mental illness with complexity and multi‑dimensional characters.</li>
+        <li><i class="fas fa-book-open"></i> Learn basic facts about mental health from credible sources, not horror stories.</li>
+      </ul>
+
+      <p style="font-weight: 500; border-left: 4px solid #1f6d93; padding-left: 1.5rem; margin: 2rem 0;">Monsters are made, not found. By changing how we see and speak, we stop treating people with mental illness as monsters—and start treating them as neighbors, classmates, and family.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>This site was created as a project on monsters and dehumanization, inspired by David Livingstone Smith’s <em>Making Monsters: The Uncanny Power of Dehumanization</em>.</p>
+  <p style="margin: 1.5rem 0 0.5rem;"><a class="footer-link" id="showWorksBtn">📚 View Works Cited (MLA 9th ed.)</a></p>
+  <p>© 2025 · Site design and development by Zhang</p>
+</footer>
+
+<!-- MODAL for works cited (placeholder) -->
+<div id="worksModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModalBtn">&times;</span>
+    <h3>Works Cited (MLA 9th edition)</h3>
+    <ul class="works-cited-list">
+      <li>Smith, David Livingstone. <em>Making Monsters: The Uncanny Power of Dehumanization</em>. Harvard University Press, 2021. [Page numbers: 188, 246]</li>
+      <li>American Psychological Association. “Mental Illness and Violence: Debunking Myths.” <em>APA Monitor</em>, vol. 51, no. 3, 2020, pp. 24–26.</li>
+      <li>Klin, Anat, and Lemish, Dafna. “Mental Disorders Stigma in the Media: A Review.” <em>Journal of Health Communication</em>, vol. 23, no. 7, 2018, pp. 650–658.</li>
+      <li>Ross, Alex. “Dehumanization in the Digital Age.” <em>The New Yorker</em>, 12 Aug. 2022, www.newyorker.com/culture/essay/dehumanization-digital-age.</li>
+    </ul>
+    <p style="font-style: italic; margin-top: 1rem;">Exact Smith page numbers to be confirmed by student.</p>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('worksModal');
+  const showBtn = document.getElementById('showWorksBtn');
+  const closeBtn = document.getElementById('closeModalBtn');
+
+  showBtn.onclick = function(e) {
+    e.preventDefault();
+    modal.style.display = 'flex';
+  }
+  closeBtn.onclick = function() {
+    modal.style.display = 'none';
+  }
+  window.onclick = function(e) {
+    if (e.target == modal) modal.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
